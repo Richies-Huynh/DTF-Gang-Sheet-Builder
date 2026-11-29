@@ -44,7 +44,7 @@ export function readProjectFile(file) {
       try {
         const project = JSON.parse(reader.result);
         if (!project || ![1, 2, 3].includes(project.version) || !Array.isArray(project.items)) {
-          reject(new Error('Die Projektdatei ist nicht kompatibel.'));
+          reject(new Error('The project file is not compatible.'));
           return;
         }
         resolve(project);

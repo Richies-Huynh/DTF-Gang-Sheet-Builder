@@ -20,8 +20,8 @@ export function calculateOccupiedAreaCm2(items, dpi) {
 }
 
 /**
- * Berechnet die tatsaechliche Druckflaeche unter Beruecksichtigung von Transparenz.
- * Items ohne alphaAreaRatio (alte Items) werden mit Ratio 1 behandelt.
+ * Calculates the actual print area, taking transparency into account.
+ * Items without alphaAreaRatio (old items) are treated as ratio 1.
  */
 export function calculateAlphaPrintedAreaCm2(items, dpi) {
   return items.reduce((total, item) => {
@@ -67,7 +67,7 @@ export function calculateGroupPricing(groups, sheet, values) {
     const groupPrice = total.recommendedPrice * share;
     return {
       key: group.key,
-      name: group.items[0]?.name || 'Motiv',
+      name: group.items[0]?.name || 'Motif',
       quantity: group.items.length,
       groupAreaCm2: groupArea,
       groupAlphaAreaCm2: groupAlphaArea,

@@ -52,6 +52,6 @@ The most valuable ideas are features that reduce repetitive work in real DTF pro
 
 Check [ROADMAP.md](ROADMAP.md) before starting a large feature so effort is not duplicated.
 
-## Sprache / Language
+## Language
 
 Issues and pull requests can be written in **English or German**. English is preferred for reusable technical documentation so the project remains accessible internationally.

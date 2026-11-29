@@ -1,24 +1,24 @@
 name: Feature request
-about: Schlage eine neue Funktion vor
+about: Suggest a new feature
 title: "[Feature]: "
 labels: [enhancement]
 body:
   - type: textarea
     id: problem
     attributes:
-      label: Problem oder Workflow
-      description: Welches DTF-Problem soll das Feature lösen?
+      label: Problem or workflow
+      description: Which DTF problem should the feature solve?
     validations:
       required: true
   - type: textarea
     id: solution
     attributes:
-      label: Gewünschte Lösung
-      description: Wie stellst du dir die Funktion vor?
+      label: Desired solution
+      description: How do you imagine the feature?
     validations:
       required: true
   - type: textarea
     id: alternatives
     attributes:
-      label: Alternativen
-      description: Gibt es Workarounds oder andere Tools, die das schon können?
+      label: Alternatives
+      description: Are there workarounds or other tools that can already do this?

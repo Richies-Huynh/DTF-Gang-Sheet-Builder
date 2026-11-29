@@ -67,18 +67,18 @@ const upload = page.locator('input[type="file"][accept="image/png"]');
 await upload.setInputFiles(artworkPaths);
 await page.locator('strong').filter({ hasText: 'demo-1.png' }).first().waitFor({ timeout: 10_000 });
 
-await page.getByLabel('Sheet-Vorlage').selectOption('a4');
+await page.getByLabel('Sheet template').selectOption('a4');
 
 const quantityInputs = page.locator('.motif-card input[type="number"]');
 for (let index = 0; index < 3; index += 1) {
   await quantityInputs.nth(index).fill('2');
 }
 
-const gapInput = page.getByLabel('Abstand mm');
+const gapInput = page.getByLabel('Spacing mm');
 await gapInput.fill('5');
-await page.getByLabel('Rotation erlauben').check();
+await page.getByLabel('Allow rotation').check();
 await page.getByRole('button', { name: 'Auto Arrange' }).click();
-await page.getByLabel('Abstandslinien').check();
+await page.getByLabel('Spacing lines').check();
 
 await page.waitForTimeout(900);
 await page.evaluate(() => window.scrollTo(0, 0));

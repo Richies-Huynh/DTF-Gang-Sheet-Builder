@@ -19,9 +19,9 @@ export default function PricingPanel({ items, groups, sheet, values, onChange })
 
   return (
     <section className="panel">
-      <h2>Preisrechner</h2>
+      <h2>Price calculator</h2>
       <label className="field">
-        <span>Verkaufspreis pro cm2 (€)</span>
+        <span>Sale price per cm2 (€)</span>
         <input
           type="number"
           min="0"
@@ -31,10 +31,10 @@ export default function PricingPanel({ items, groups, sheet, values, onChange })
         />
       </label>
       <button className="button secondary full" type="button" onClick={() => onChange(PRACTICAL_PRICING_VALUES)}>
-        Praxiswerte einsetzen
+        Use typical values
       </button>
       <label className="field compact-field">
-        <span>Arbeitszeit Minuten</span>
+        <span>Labor minutes</span>
         <input
           type="number"
           min="0"
@@ -44,7 +44,7 @@ export default function PricingPanel({ items, groups, sheet, values, onChange })
         />
       </label>
       <label className="field compact-field">
-        <span>Stundensatz</span>
+        <span>Hourly rate</span>
         <input
           type="number"
           min="0"
@@ -54,7 +54,7 @@ export default function PricingPanel({ items, groups, sheet, values, onChange })
         />
       </label>
       <label className="field compact-field">
-        <span>Marge / Gewinnaufschlag %</span>
+        <span>Margin / markup %</span>
         <input
           type="number"
           min="0"
@@ -64,7 +64,7 @@ export default function PricingPanel({ items, groups, sheet, values, onChange })
         />
       </label>
       <label className="field compact-field">
-        <span>Mindestpreis</span>
+        <span>Minimum price</span>
         <input
           type="number"
           min="0"
@@ -75,66 +75,66 @@ export default function PricingPanel({ items, groups, sheet, values, onChange })
       </label>
       <dl className="result-list">
         <div>
-          <dt>Umriss-Fläche (Bounding Box)</dt>
+          <dt>Outline area (bounding box)</dt>
           <dd>{result.occupiedAreaCm2.toFixed(2)} cm2</dd>
         </div>
         {result.alphaPrintedAreaCm2 !== undefined && result.alphaPrintedAreaCm2 !== result.occupiedAreaCm2 ? (
           <div>
-            <dt>Tatsächliche Druckfläche (Alpha)</dt>
+            <dt>Actual print area (alpha)</dt>
             <dd>
               {result.alphaPrintedAreaCm2.toFixed(2)} cm2
               {' '}
               <span className="meta small">
-                ({((result.alphaPrintedAreaCm2 / result.occupiedAreaCm2) * 100).toFixed(0)}% der Umrissfläche)
+                ({((result.alphaPrintedAreaCm2 / result.occupiedAreaCm2) * 100).toFixed(0)}% of outline area)
               </span>
             </dd>
           </div>
         ) : null}
         <div>
-          <dt>Sheet-Fläche</dt>
+          <dt>Sheet area</dt>
           <dd>{result.sheetAreaCm2.toFixed(2)} cm2</dd>
         </div>
         <div>
-          <dt>Auslastung</dt>
+          <dt>Utilization</dt>
           <dd>{result.utilizationPercent.toFixed(1)}%</dd>
         </div>
         <div>
-          <dt>Motivpreis (Umriss)</dt>
+          <dt>Motif price (outline)</dt>
           <dd>{euro.format(result.occupiedPrice)}</dd>
         </div>
         {result.alphaMaterialPrice !== undefined && result.alphaMaterialPrice !== result.occupiedPrice ? (
           <div>
-            <dt>Motivpreis (Alpha-basiert)</dt>
+            <dt>Motif price (alpha-based)</dt>
             <dd>{euro.format(result.alphaMaterialPrice)}</dd>
           </div>
         ) : null}
         <div>
-          <dt>Komplettes Sheet</dt>
+          <dt>Full sheet</dt>
           <dd>{euro.format(result.fullSheetPrice)}</dd>
         </div>
         <div>
-          <dt>Arbeitskosten</dt>
+          <dt>Labor costs</dt>
           <dd>{euro.format(result.laborPrice)}</dd>
         </div>
         <div>
-          <dt>Mindestpreis</dt>
+          <dt>Minimum price</dt>
           <dd>{euro.format(values.minimumPrice)}</dd>
         </div>
         <div>
-          <dt>Empf. Verkaufspreis</dt>
+          <dt>Rec. sale price</dt>
           <dd>{euro.format(result.recommendedPrice)}</dd>
         </div>
       </dl>
       <p className="meta small">
-        Praxisnaher Startwert: niedriger cm2-Preis plus kurze Rüstzeit. Passe Stundensatz,
-        Marge und Mindestpreis an deinen Betrieb an.
+        Practical starting point: a low cm2 price plus a short setup time. Adjust the hourly rate,
+        margin and minimum price to your business.
       </p>
       {groupPricing.length ? (
         <div className="mini-table">
           {groupPricing.map((group) => (
             <div key={group.key}>
               <span>{group.name}</span>
-              <strong>{euro.format(group.groupPrice)} / {euro.format(group.unitPrice)} Stk.</strong>
+              <strong>{euro.format(group.groupPrice)} / {euro.format(group.unitPrice)} pc.</strong>
             </div>
           ))}
         </div>

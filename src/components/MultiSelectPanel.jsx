@@ -1,32 +1,32 @@
 export default function MultiSelectPanel({ selectedCount, onCommand, canUndo, canRedo, onUndo, onRedo }) {
   return (
     <section className="panel">
-      <h2>Mehrfachauswahl</h2>
-      <p className="meta">{selectedCount} Motiv(e) ausgewählt.</p>
+      <h2>Multi-select</h2>
+      <p className="meta">{selectedCount} motif(s) selected.</p>
       <div className="button-row compact-buttons">
         <button className="button secondary" type="button" onClick={() => onCommand('align-left')} disabled={selectedCount < 2}>
-          Links
+          Left
         </button>
         <button className="button secondary" type="button" onClick={() => onCommand('align-right')} disabled={selectedCount < 2}>
-          Rechts
+          Right
         </button>
         <button className="button secondary" type="button" onClick={() => onCommand('align-top')} disabled={selectedCount < 2}>
-          Oben
+          Top
         </button>
         <button className="button secondary" type="button" onClick={() => onCommand('align-bottom')} disabled={selectedCount < 2}>
-          Unten
+          Bottom
         </button>
         <button className="button secondary" type="button" onClick={() => onCommand('distribute-x')} disabled={selectedCount < 3}>
-          H verteilen
+          Distribute H
         </button>
         <button className="button secondary" type="button" onClick={() => onCommand('distribute-y')} disabled={selectedCount < 3}>
-          V verteilen
+          Distribute V
         </button>
         <button className="button secondary" type="button" onClick={() => onCommand('same-width')} disabled={selectedCount < 2}>
-          Gleiche Breite
+          Same width
         </button>
         <button className="button secondary" type="button" onClick={() => onCommand('same-height')} disabled={selectedCount < 2}>
-          Gleiche Höhe
+          Same height
         </button>
       </div>
       <div className="button-row history-buttons">

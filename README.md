@@ -24,8 +24,6 @@ A free, open-source **DTF (Direct-to-Film) gang sheet builder** that runs entire
 
 <!-- The screenshot and animated demo can be reproduced with the manual Refresh README showcase workflow. -->
 
-> The current application UI is German. The repository documentation is English-first so the project is easier to discover and contribute to internationally.
-
 ## Why this project?
 
 Most gang-sheet tools are tied to a store, SaaS account, subscription, or upload workflow. This project is intentionally different: it is a lightweight local-first tool that a small print shop, creator, or hobby printer can open and use immediately.
@@ -156,10 +154,6 @@ before opening a pull request.
 ## Security
 
 Please do not publish sensitive security reports in a public issue. See [SECURITY.md](SECURITY.md).
-
-## Deutsche Kurzbeschreibung
-
-Der DTF Gang Sheet Builder ist ein kostenloses, browserbasiertes Tool zum Anordnen transparenter PNG-Motive auf DTF-Druckflächen. Motive können automatisch verteilt, auf mehrere Sheets aufgeteilt, auf DPI und Abstände geprüft sowie als PNG oder ZIP exportiert werden. Die Verarbeitung findet lokal im Browser statt.
 
 ## License
 

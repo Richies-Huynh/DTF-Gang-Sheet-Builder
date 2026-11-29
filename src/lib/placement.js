@@ -19,11 +19,11 @@ export function checkPlacement(items, sheet, gapMm) {
 
   boxes.forEach(({ item, box }) => {
     if (box.x < 0 || box.y < 0 || box.x + box.width > sheet.widthPx || box.y + box.height > sheet.heightPx) {
-      addIssue([item.id], 'outside', `${item.name} liegt außerhalb vom Sheet.`, 'error');
+      addIssue([item.id], 'outside', `${item.name} is outside the sheet.`, 'error');
     }
 
     if (box.x < gap || box.y < gap || sheet.widthPx - (box.x + box.width) < gap || sheet.heightPx - (box.y + box.height) < gap) {
-      addIssue([item.id], 'edge-gap', `${item.name} ist zu nah am Rand.`, 'warning');
+      addIssue([item.id], 'edge-gap', `${item.name} is too close to the edge.`, 'warning');
     }
   });
 
@@ -32,11 +32,11 @@ export function checkPlacement(items, sheet, gapMm) {
       const first = boxes[index];
       const second = boxes[compareIndex];
       if (boxesOverlap(first.box, second.box)) {
-        addIssue([first.item.id, second.item.id], 'overlap', `${first.item.name} überlappt mit ${second.item.name}.`, 'error');
+        addIssue([first.item.id, second.item.id], 'overlap', `${first.item.name} overlaps with ${second.item.name}.`, 'error');
         continue;
       }
       if (distanceBetweenBoxes(first.box, second.box) < gap) {
-        addIssue([first.item.id, second.item.id], 'gap', `${first.item.name} ist zu nah an ${second.item.name}.`, 'warning');
+        addIssue([first.item.id, second.item.id], 'gap', `${first.item.name} is too close to ${second.item.name}.`, 'warning');
       }
     }
   }
@@ -44,6 +44,6 @@ export function checkPlacement(items, sheet, gapMm) {
   return {
     issues,
     itemIssueMap,
-    summary: issues.length ? `${issues.length} Platzierungsproblem(e) gefunden.` : 'Keine Platzierungsprobleme gefunden.',
+    summary: issues.length ? `${issues.length} placement issue(s) found.` : 'No placement issues found.',
   };
 }

@@ -21,30 +21,31 @@ All notable changes to this project are documented here.
 
 - Expanded package keywords for DTF, print-shop, prepress and local-first discovery
 - Contributing guide now documents the automated quality checks and local-first project conventions
+- Application UI, code comments, issue templates and remaining documentation translated from German to English
 
 ## [0.2.0] - GitHub-ready Release
 
 ### Added
 
-- Schnellstart-Panel mit Workflow und Tastenkürzeln
-- Motivgrößen-Presets im Objekt-Panel
-- Multi-Sheet ZIP-Export mit separaten PNGs pro Sheet
-- Projektweite `summary.json` und `summary.txt` im ZIP bei mehreren Sheets
-- Meta-Tags und Web-App-Manifest für GitHub Pages
-- CONTRIBUTING, SECURITY und Issue Templates
+- Quick start panel with workflow and keyboard shortcuts
+- Motif size presets in the object panel
+- Multi-sheet ZIP export with separate PNGs per sheet
+- Project-wide `summary.json` and `summary.txt` in the ZIP for multiple sheets
+- Meta tags and web app manifest for GitHub Pages
+- CONTRIBUTING, SECURITY and issue templates
 
 ### Changed
 
-- Auto Arrange arbeitet jetzt nur auf dem aktiven Sheet und verschiebt keine Motive anderer Sheets mehr versehentlich
-- Auto Arrange verteilt Überlauf automatisch auf neue Sheets
-- GitHub README deutlich erweitert und public-tauglich gemacht
-- Deutsche UI-Texte an mehreren Stellen mit korrekten Umlauten verbessert
-- CSS-Variablen für Sheet Tabs ergänzt
+- Auto Arrange now only works on the active sheet and no longer accidentally moves motifs on other sheets
+- Auto Arrange automatically distributes overflow onto new sheets
+- GitHub README significantly expanded and made ready for public use
+- German UI text improved in several places with correct umlauts
+- Added CSS variables for sheet tabs
 
 ### Fixed
 
-- Undefined CSS custom properties in den Sheet Tabs
-- ZIP-Export war vorher auf das aktuell aktive Sheet beschränkt
+- Undefined CSS custom properties in the sheet tabs
+- ZIP export was previously limited to the currently active sheet
 
 ## [0.1.0] - Initial MVP
 
@@ -53,10 +54,10 @@ All notable changes to this project are documented here.
 - PNG Upload
 - Canvas Editor
 - Auto Arrange
-- Preisrechner
-- Verbrauchsrechner
-- Motivliste
-- ZIP-Export
+- Price calculator
+- Consumption calculator
+- Motif list
+- ZIP export
 - Dark Mode
-- Projekt speichern/laden
+- Save/load project
 - GitHub Pages Workflow

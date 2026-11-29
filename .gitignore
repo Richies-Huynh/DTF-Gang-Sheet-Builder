@@ -28,3 +28,5 @@ work/
 
 # local export archives
 *.zip
+.vercel
+.env*.local

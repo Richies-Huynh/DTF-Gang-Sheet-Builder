@@ -119,7 +119,7 @@ export default function App() {
   const activeSheetIdRef = useRef(activeSheetId);
   useEffect(() => { activeSheetIdRef.current = activeSheetId; }, [activeSheetId]);
 
-  // Active Sheet abgeleitet aus sheets[] Array
+  // Active sheet derived from the sheets[] array
   const activeSheet = sheets.find((s) => s.id === activeSheetId) || sheets[0];
 
   const sheet = useMemo(
@@ -131,7 +131,7 @@ export default function App() {
     [activeSheet],
   );
 
-  // Items nach aktivem Sheet filtern
+  // Filter items by the active sheet
   const sheetItems = useMemo(
     () => items.filter((item) => item.sheetId === activeSheetId),
     [items, activeSheetId],
@@ -183,7 +183,7 @@ export default function App() {
     );
   };
 
-  // Sheet-Management
+  // Sheet management
   const addSheet = (template) => {
     const tpl = template || sheetTemplate;
     const matched = TEMPLATES.find((t) => t.id === tpl);
@@ -202,7 +202,7 @@ export default function App() {
     setSheets((current) => {
       if (current.length <= 1) return current;
       const filtered = current.filter((s) => s.id !== sheetId);
-      // Items des gelöschten Sheets entfernen
+      // Remove the deleted sheet's items
       setItems((prev) => prev.filter((item) => item.sheetId !== sheetId));
       setImages((prev) => {
         const removeIds = new Set(items.filter((i) => i.sheetId === sheetId).map((i) => i.id));
@@ -229,7 +229,7 @@ export default function App() {
     const unsupported = fileList.filter((file) => file.type !== 'image/png');
     const pngFiles = fileList.filter((file) => file.type === 'image/png');
     if (pngFiles.length === 0) {
-      if (unsupported.length) setStatus('Nur PNG-Dateien werden unterstützt.');
+      if (unsupported.length) setStatus('Only PNG files are supported.');
       return;
     }
 
@@ -274,9 +274,9 @@ export default function App() {
     });
     applyItemsChange((current) => [...current, ...loaded.map(({ item }) => item)], false);
     setSelectedIds([loaded[loaded.length - 1].item.id]);
-    const messages = [`${loaded.length} PNG-Datei(en) geladen.`];
-    if (unsupported.length) messages.push(`${unsupported.length} Datei(en) übersprungen.`);
-    if (transparencyWarnings.length) messages.push(`Warnung: ${transparencyWarnings.join(', ')} hat keine Transparenz.`);
+    const messages = [`Loaded ${loaded.length} PNG file(s).`];
+    if (unsupported.length) messages.push(`Skipped ${unsupported.length} file(s).`);
+    if (transparencyWarnings.length) messages.push(`Warning: ${transparencyWarnings.join(', ')} has no transparency.`);
     setStatus(messages.join(' '));
   }, []);
 
@@ -394,7 +394,7 @@ export default function App() {
     if (!group.length) return;
     const source = images.get(group[0].id);
     if (!source) {
-      setStatus('Bild konnte nicht geladen werden.');
+      setStatus('Image could not be loaded.');
       return;
     }
     try {
@@ -402,7 +402,7 @@ export default function App() {
       const newSrc = trimmed.dataUrl;
       const newImage = await loadImage(newSrc);
 
-      // Berechne neuen Scale um dieselbe Größe in cm zu behalten
+      // Calculate a new scale that keeps the same size in cm
       const oldWidthPx = group[0].width * group[0].scaleX;
       const scaleFactor = oldWidthPx / trimmed.width || 1;
       const newAlphaRatio = calculateAlphaRatio(newImage);
@@ -427,16 +427,16 @@ export default function App() {
         }),
       );
       setStatus(
-        `Transparenz getrimmt: ${trimmed.originalWidth}x${trimmed.originalHeight}px -> ${trimmed.width}x${trimmed.height}px`,
+        `Transparency trimmed: ${trimmed.originalWidth}x${trimmed.originalHeight}px -> ${trimmed.width}x${trimmed.height}px`,
       );
     } catch (error) {
-      setStatus(`Trim fehlgeschlagen: ${error.message}`);
+      setStatus(`Trim failed: ${error.message}`);
     }
   };
 
   const arrangeItems = () => {
     if (!sheetItems.length) {
-      setArrangeWarning('Keine Motive auf dem aktuellen Sheet.');
+      setArrangeWarning('No motifs on the current sheet.');
       return;
     }
 
@@ -451,7 +451,7 @@ export default function App() {
     if (pages.length <= 1) {
       const packedById = new Map(pages[0].items.map((item) => [item.id, { ...item, sheetId: activeSheetId }]));
       setItems((current) => current.map((item) => packedById.get(item.id) || item));
-      const utilization = `Auslastung: ${pages[0].beforeUtilization.toFixed(1)}% -> ${pages[0].afterUtilization.toFixed(1)}%.`;
+      const utilization = `Utilization: ${pages[0].beforeUtilization.toFixed(1)}% -> ${pages[0].afterUtilization.toFixed(1)}%.`;
       setArrangeWarning(utilization);
       return;
     }
@@ -482,15 +482,15 @@ export default function App() {
     const totalUtilization = pages
       .map((page, index) => `Sheet ${index + 1}: ${page.afterUtilization.toFixed(1)}%`)
       .join(', ');
-    setArrangeWarning(`Auf ${pages.length} Sheets verteilt. ${totalUtilization}.`);
+    setArrangeWarning(`Distributed across ${pages.length} sheets. ${totalUtilization}.`);
   };
 
   const runExport = (callback) => {
     try {
       callback();
-      setStatus('Export erstellt.');
+      setStatus('Export created.');
     } catch (error) {
-      setStatus(`Export fehlgeschlagen: ${error.message}`);
+      setStatus(`Export failed: ${error.message}`);
     }
   };
 
@@ -542,7 +542,7 @@ export default function App() {
 
     // Restore original active sheet
     setActiveSheetId(previousActiveSheetId);
-    setStatus(`${sheets.length} Sheets als PNG exportiert.`);
+    setStatus(`Exported ${sheets.length} sheets as PNG.`);
   };
 
   const makeProjectPayload = () =>
@@ -648,23 +648,23 @@ export default function App() {
         project: makeProjectPayload(),
         summary: sheets.length > 1 ? makeProjectSummary() : makeSummary(),
       });
-      setStatus(sheets.length > 1 ? `ZIP-Export mit ${sheets.length} Sheets erstellt.` : 'ZIP-Export erstellt.');
+      setStatus(sheets.length > 1 ? `ZIP export with ${sheets.length} sheets created.` : 'ZIP export created.');
     } catch (error) {
-      setStatus(`ZIP-Export fehlgeschlagen: ${error.message}`);
+      setStatus(`ZIP export failed: ${error.message}`);
     } finally {
       setActiveSheetId(previousActiveSheetId);
     }
   };
 
   const applyProject = async (project) => {
-    // Multi-sheet: neue Projekte haben sheets[], alte Projekte nutzen sheetSettings (Legacy-Fallback)
+    // Multi-sheet: new projects have sheets[], old projects use sheetSettings (legacy fallback)
     let loadedSheets;
     let loadedActiveSheetId;
     if (Array.isArray(project.sheets)) {
       loadedSheets = project.sheets;
       loadedActiveSheetId = project.activeSheetId || loadedSheets[0]?.id;
     } else {
-      // Legacy-Fallback: altes Format mit sheetSettings
+      // Legacy fallback: old format with sheetSettings
       const legacySheet = project.sheetSettings || defaultSheetConfig;
       loadedSheets = [{ id: makeId(), name: 'Sheet 1', ...legacySheet }];
       loadedActiveSheetId = loadedSheets[0].id;
@@ -675,7 +675,7 @@ export default function App() {
       groupKey: item.groupKey || item.src,
       originalWidth: item.originalWidth || item.width,
       originalHeight: item.originalHeight || item.height,
-      sheetId: item.sheetId || loadedActiveSheetId, // Legacy-Fallback: alle Items auf aktives Sheet
+      sheetId: item.sheetId || loadedActiveSheetId, // Legacy fallback: all items on the active sheet
     }));
     const loadedImages = await Promise.all(
       normalizedItems.map(async (item) => [item.id, await loadImage(item.src)]),
@@ -704,9 +704,9 @@ export default function App() {
     try {
       const project = await readProjectFile(file);
       await applyProject(project);
-      setStatus('Projekt geladen.');
+      setStatus('Project loaded.');
     } catch (error) {
-      setStatus(`Projekt konnte nicht geladen werden: ${error.message}`);
+      setStatus(`Project could not be loaded: ${error.message}`);
     } finally {
       event.target.value = '';
     }
@@ -716,22 +716,22 @@ export default function App() {
     try {
       const autosave = await loadAutosave();
       if (!autosave?.project) {
-        setStatus('Kein Autosave gefunden.');
+        setStatus('No autosave found.');
         return;
       }
       await applyProject(autosave.project);
-      setStatus(`Autosave wiederhergestellt (${new Date(autosave.savedAt).toLocaleString()}).`);
+      setStatus(`Autosave restored (${new Date(autosave.savedAt).toLocaleString()}).`);
     } catch (error) {
-      setStatus(`Autosave konnte nicht geladen werden: ${error.message}`);
+      setStatus(`Autosave could not be loaded: ${error.message}`);
     }
   };
 
   const removeAutosave = async () => {
     try {
       await clearAutosave();
-      setStatus('Autosave gelöscht.');
+      setStatus('Autosave deleted.');
     } catch (error) {
-      setStatus(`Autosave konnte nicht gelöscht werden: ${error.message}`);
+      setStatus(`Autosave could not be deleted: ${error.message}`);
     }
   };
 
@@ -809,7 +809,7 @@ export default function App() {
       try {
         await saveAutosave(makeProjectPayload());
       } catch (error) {
-        setStatus(`Autosave konnte nicht gespeichert werden: ${error.message}`);
+        setStatus(`Autosave could not be saved: ${error.message}`);
       }
     }, 600);
     return () => window.clearTimeout(timeout);
@@ -820,7 +820,7 @@ export default function App() {
       <header className="app-header">
         <div>
           <h1>DTF Gang Sheet Builder</h1>
-          <p>Lokaler PNG-Editor für transparente DTF-Sheets.</p>
+          <p>Local PNG editor for transparent DTF sheets.</p>
         </div>
         <div className="header-actions">
           {status ? <span className="status">{status}</span> : null}

@@ -14,8 +14,8 @@ export function imageHasTransparency(image) {
 }
 
 /**
- * Gibt den Anteil nicht-transparenter Pixel als Wert zwischen 0 und 1 zurück.
- * Ein alphaAreaRatio von 1 bedeutet dass das Bild vollstaendig ohne Transparenz ist.
+ * Returns the share of non-transparent pixels as a value between 0 and 1.
+ * An alphaAreaRatio of 1 means the image has no transparency at all.
  */
 export function calculateAlphaRatio(image) {
   const width = image.naturalWidth || image.width;
@@ -39,8 +39,8 @@ export function calculateAlphaRatio(image) {
 }
 
 /**
- * Finde den kleinsten Bounding Box wo Alpha > threshold.
- * Gibt { top, left, bottom, right } zurück oder null wenn kein Pixel gefunden wurde.
+ * Finds the smallest bounding box where alpha > threshold.
+ * Returns { top, left, bottom, right } or null if no pixel was found.
  */
 export function findAlphaBoundingBox(image, threshold = 0) {
   const width = image.naturalWidth || image.width;
@@ -77,14 +77,14 @@ export function findAlphaBoundingBox(image, threshold = 0) {
 }
 
 /**
- * Schneide transparente Ränder ab und gibt ein Objekt zurück mit:
+ * Trims transparent edges and returns an object with:
  * { dataUrl, width, height, originalWidth, originalHeight }
- * Der optionale padding-Parameter fügt Pixel um den Bounding Box hinzu.
+ * The optional padding parameter adds pixels around the bounding box.
  */
 export function trimTransparency(image, threshold = 0, padding = 0) {
   const box = findAlphaBoundingBox(image, threshold);
   if (!box) {
-    // Vollständig transparentes Bild — ursprüngliches zurückgeben
+    // Fully transparent image — return the original
     return {
       dataUrl: image.src,
       width: image.naturalWidth || image.width,
