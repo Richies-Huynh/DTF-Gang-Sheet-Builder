@@ -1,17 +1,17 @@
 # Security Policy
 
-Dieses Projekt ist eine reine Browser-App ohne Backend.
+This project is a pure browser app without a backend.
 
-## Unterstützte Versionen
+## Supported versions
 
-Aktuell wird die neueste Version auf `main` gepflegt.
+Only the latest version on `main` is currently maintained.
 
-## Sicherheitsproblem melden
+## Reporting a security issue
 
-Bitte keine echten API-Keys, Kundendaten oder vertraulichen Druckdateien in öffentlichen Issues posten.
+Please do not post real API keys, customer data or confidential print files in public issues.
 
-Wenn du ein Sicherheitsproblem findest, erstelle ein Issue mit einer allgemeinen Beschreibung oder kontaktiere den Repository-Besitzer privat über GitHub.
+If you find a security issue, open an issue with a general description or contact the repository owner privately via GitHub.
 
-## Datenschutz-Hinweis
+## Privacy notice
 
-Die App verarbeitet Bilder lokal im Browser. Es findet kein Upload auf einen Projektserver statt.
+The app processes images locally in the browser. Nothing is uploaded to a project server.

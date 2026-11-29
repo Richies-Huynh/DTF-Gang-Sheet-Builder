@@ -9,13 +9,13 @@ export function calculateEffectiveDpi(item, sheetDpi) {
   const dpi = Math.min(dpiX, dpiY);
 
   let level = 'good';
-  let label = 'gut';
+  let label = 'good';
   if (dpi < 150) {
     level = 'low';
-    label = 'zu niedrig';
+    label = 'too low';
   } else if (dpi <= 250) {
     level = 'medium';
-    label = 'okay, aber nicht optimal';
+    label = 'okay, but not optimal';
   }
 
   return { dpiX, dpiY, dpi, level, label };

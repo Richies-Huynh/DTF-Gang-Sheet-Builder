@@ -1,10 +1,10 @@
 export default function ExportSafetyPanel({ stats }) {
   return (
     <section className="panel">
-      <h2>Export-Sicherheit</h2>
+      <h2>Export safety</h2>
       <dl className="result-list">
         <div>
-          <dt>Pixelgröße</dt>
+          <dt>Pixel size</dt>
           <dd>{stats.widthPx} x {stats.heightPx} px</dd>
         </div>
         <div>
@@ -12,12 +12,12 @@ export default function ExportSafetyPanel({ stats }) {
           <dd>{stats.megapixels.toFixed(1)} MP</dd>
         </div>
         <div>
-          <dt>RAM geschätzt</dt>
+          <dt>Estimated RAM</dt>
           <dd>{stats.ramMb.toFixed(1)} MB</dd>
         </div>
       </dl>
       {stats.isLarge ? (
-        <p className="warning">Sehr großer Export: über 150 Megapixel. Der Browser kann dabei an Speichergrenzen kommen.</p>
+        <p className="warning">Very large export: over 150 megapixels. The browser may run into memory limits.</p>
       ) : null}
     </section>
   );

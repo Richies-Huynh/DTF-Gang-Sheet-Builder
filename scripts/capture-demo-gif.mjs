@@ -69,10 +69,10 @@ for (const [index, artwork] of demoArtwork.entries()) {
 }
 
 await page.goto('http://127.0.0.1:4173/', { waitUntil: 'networkidle' });
-await page.getByLabel('Sheet-Vorlage').selectOption('a4');
-await page.getByLabel('Abstand mm').fill('5');
-await page.getByLabel('Rotation erlauben').check();
-await page.getByLabel('Abstandslinien').check();
+await page.getByLabel('Sheet template').selectOption('a4');
+await page.getByLabel('Spacing mm').fill('5');
+await page.getByLabel('Allow rotation').check();
+await page.getByLabel('Spacing lines').check();
 await page.evaluate(() => window.scrollTo(0, 0));
 
 await page.addStyleTag({

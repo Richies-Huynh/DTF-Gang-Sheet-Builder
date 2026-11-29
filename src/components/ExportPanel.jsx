@@ -1,10 +1,10 @@
 const SIZE_PRESETS = [
-  { label: 'Brust klein', widthCm: 8 },
-  { label: 'Brust normal', widthCm: 10 },
-  { label: 'Ärmel', widthCm: 7 },
-  { label: 'Kinder-Shirt', widthCm: 18 },
-  { label: 'Rücken groß', widthCm: 28 },
-  { label: 'A4 Breite', widthCm: 21 },
+  { label: 'Chest small', widthCm: 8 },
+  { label: 'Chest regular', widthCm: 10 },
+  { label: 'Sleeve', widthCm: 7 },
+  { label: 'Kids shirt', widthCm: 18 },
+  { label: 'Back large', widthCm: 28 },
+  { label: 'A4 width', widthCm: 21 },
 ];
 
 export default function ExportPanel({
@@ -27,7 +27,7 @@ export default function ExportPanel({
   return (
     <>
       <section className="panel">
-        <h2>Objekt</h2>
+        <h2>Object</h2>
         {selectedItem ? (
           <>
             <p className="selected-name">{selectedItem.name}</p>
@@ -41,7 +41,7 @@ export default function ExportPanel({
               />
             </label>
             <label className="field">
-              <span>Breite cm</span>
+              <span>Width cm</span>
               <input
                 type="number"
                 min="0.1"
@@ -51,7 +51,7 @@ export default function ExportPanel({
               />
             </label>
             <label className="field">
-              <span>Höhe cm</span>
+              <span>Height cm</span>
               <input
                 type="number"
                 min="0.1"
@@ -66,9 +66,9 @@ export default function ExportPanel({
                 checked={aspectUnlocked}
                 onChange={(event) => onAspectUnlockedChange(event.target.checked)}
               />
-              <span>Seitenverhältnis entsperren</span>
+              <span>Unlock aspect ratio</span>
             </label>
-            <div className="preset-grid" aria-label="Motivgrößen-Presets">
+            <div className="preset-grid" aria-label="Motif size presets">
               {SIZE_PRESETS.map((preset) => (
                 <button
                   className="button secondary small-button"
@@ -82,30 +82,30 @@ export default function ExportPanel({
             </div>
             <div className="button-row">
               <button className="button secondary" type="button" onClick={onDuplicate}>
-                Duplizieren
+                Duplicate
               </button>
               <button className="button danger" type="button" onClick={onDelete}>
-                Löschen
+                Delete
               </button>
             </div>
           </>
         ) : (
-          <p className="meta">Kein Objekt ausgewählt.</p>
+          <p className="meta">No object selected.</p>
         )}
       </section>
 
       <section className="panel">
-        <h2>Vorschau</h2>
+        <h2>Preview</h2>
         <label className="toggle-line">
           <input
             type="checkbox"
             checked={guideSettings.whiteUnderbase}
             onChange={(event) => onGuideSettingsChange({ whiteUnderbase: event.target.checked })}
           />
-          <span>White Underbase Vorschau</span>
+          <span>White underbase preview</span>
         </label>
         <p className="meta small">
-          White-Underbase ist nur Vorschau. Die echte Weißunterlegung macht normalerweise das RIP.
+          White underbase is a preview only. The actual white underbase is normally produced by the RIP.
         </p>
       </section>
 
@@ -117,21 +117,21 @@ export default function ExportPanel({
             checked={guideSettings.exportGuides}
             onChange={(event) => onGuideSettingsChange({ exportGuides: event.target.checked })}
           />
-          <span>Hilfslinien exportieren</span>
+          <span>Export guide lines</span>
         </label>
         <button className="button primary" type="button" onClick={onExportPng}>
-          Download PNG (aktuelles Sheet)
+          Download PNG (current sheet)
         </button>
         {sheetsCount > 1 && (
           <button className="button secondary full" type="button" onClick={onExportAllPng}>
-            Alle {sheetsCount} Sheets als PNG exportieren
+            Export all {sheetsCount} sheets as PNG
           </button>
         )}
         <button className="button secondary full" type="button" onClick={onExportZip}>
           Export ZIP
         </button>
         <button className="button secondary full" type="button" onClick={onSaveProject}>
-          Projekt speichern
+          Save project
         </button>
       </section>
     </>

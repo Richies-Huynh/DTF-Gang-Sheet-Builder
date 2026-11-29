@@ -3,7 +3,7 @@ export default function SheetSettings({ settings, sheetPixels, onChange }) {
     <section className="panel">
       <h2>Sheet Settings</h2>
       <label className="field">
-        <span>Breite cm</span>
+        <span>Width cm</span>
         <input
           type="number"
           min="1"
@@ -13,7 +13,7 @@ export default function SheetSettings({ settings, sheetPixels, onChange }) {
         />
       </label>
       <label className="field">
-        <span>Höhe cm</span>
+        <span>Height cm</span>
         <input
           type="number"
           min="1"
@@ -33,7 +33,7 @@ export default function SheetSettings({ settings, sheetPixels, onChange }) {
         />
       </label>
       <p className="meta">
-        Exportgröße: {sheetPixels.widthPx} x {sheetPixels.heightPx} px
+        Export size: {sheetPixels.widthPx} x {sheetPixels.heightPx} px
       </p>
     </section>
   );

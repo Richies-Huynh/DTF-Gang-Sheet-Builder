@@ -6,12 +6,12 @@ const euro = new Intl.NumberFormat('de-DE', {
 });
 
 const FIELDS = [
-  ['foilPricePerMeter', 'Folienpreis pro Meter (€)', 0.01],
-  ['rollWidthCm', 'Rollenbreite cm', 0.1],
-  ['powderGramsPerM2', 'Pulver g pro m2', 1],
-  ['powderPricePerKg', 'Pulverpreis pro kg (€)', 0.01],
-  ['inkMlPerM2', 'Tinte ml pro m2', 1],
-  ['inkPricePerLiter', 'Tintenpreis pro Liter (€)', 0.01],
+  ['foilPricePerMeter', 'Film price per meter (€)', 0.01],
+  ['rollWidthCm', 'Roll width cm', 0.1],
+  ['powderGramsPerM2', 'Powder g per m2', 1],
+  ['powderPricePerKg', 'Powder price per kg (€)', 0.01],
+  ['inkMlPerM2', 'Ink ml per m2', 1],
+  ['inkPricePerLiter', 'Ink price per liter (€)', 0.01],
 ];
 
 const PRACTICAL_CONSUMPTION_VALUES = {
@@ -28,7 +28,7 @@ export default function ConsumptionPanel({ sheet, items, values, onChange }) {
 
   return (
     <section className="panel">
-      <h2>Verbrauch</h2>
+      <h2>Consumption</h2>
       {FIELDS.map(([key, label, step]) => (
         <label className="field compact-field" key={key}>
           <span>{label}</span>
@@ -42,37 +42,37 @@ export default function ConsumptionPanel({ sheet, items, values, onChange }) {
         </label>
       ))}
       <button className="button secondary full" type="button" onClick={() => onChange(PRACTICAL_CONSUMPTION_VALUES)}>
-        Praxiswerte einsetzen
+        Use typical values
       </button>
       <dl className="result-list">
         <div>
-          <dt>Folienkosten</dt>
+          <dt>Film costs</dt>
           <dd>{euro.format(result.foilCosts)}</dd>
         </div>
         <div>
-          <dt>Pulververbrauch</dt>
+          <dt>Powder usage</dt>
           <dd>{result.powderGrams.toFixed(1)} g</dd>
         </div>
         <div>
-          <dt>Pulverkosten</dt>
+          <dt>Powder costs</dt>
           <dd>{euro.format(result.powderCosts)}</dd>
         </div>
         <div>
-          <dt>Tintenverbrauch</dt>
+          <dt>Ink usage</dt>
           <dd>{result.inkMl.toFixed(1)} ml</dd>
         </div>
         <div>
-          <dt>Tintenkosten</dt>
+          <dt>Ink costs</dt>
           <dd>{euro.format(result.inkCosts)}</dd>
         </div>
         <div>
-          <dt>Gesamt grob</dt>
+          <dt>Rough total</dt>
           <dd>{euro.format(result.totalCosts)}</dd>
         </div>
       </dl>
       <p className="meta small">
-        Folie wird nach Sheet-Länge gerechnet. Pulver und Tinte nutzen die belegte Motivfläche:{' '}
-        {result.printAreaM2.toFixed(3)} m2. Sheet-Fläche: {result.areaM2.toFixed(3)} m2.
+        Film is calculated by sheet length. Powder and ink use the occupied motif area:{' '}
+        {result.printAreaM2.toFixed(3)} m2. Sheet area: {result.areaM2.toFixed(3)} m2.
       </p>
     </section>
   );

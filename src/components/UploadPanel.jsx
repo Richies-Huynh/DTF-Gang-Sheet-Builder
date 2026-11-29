@@ -19,19 +19,19 @@ export default function UploadPanel({
         onDrop={handleDrop}
       >
         <input type="file" accept="image/png" multiple onChange={onUpload} />
-        <span>PNG-Dateien auswählen oder hier ablegen</span>
+        <span>Select PNG files or drop them here</span>
       </label>
       <div className="button-row">
         <label className="button file-button">
-          Projekt laden
+          Load project
           <input type="file" accept="application/json,.json" onChange={onLoadProject} />
         </label>
         <button className="button secondary" type="button" onClick={onRestoreAutosave}>
-          Autosave laden
+          Load autosave
         </button>
       </div>
       <button className="button secondary full" type="button" onClick={onClearAutosave}>
-        Autosave löschen
+        Delete autosave
       </button>
     </section>
   );
